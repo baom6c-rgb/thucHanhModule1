@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý khách hàng</title>
+</head>
+<body>
+<h2>Quản lý khách hàng</h2>
+
+<form id="formKH" onsubmit="themKhachHang(); return false;">
+    <label>Mã KH: <input type="text" id="maKH" required></label><br><br>
+    <label>Tên KH: <input type="text" id="tenKH" required></label><br><br>
+    <label>SĐT: <input type="text" id="sdt" required></label><br><br>
+    <label>Địa chỉ: <input type="text" id="diaChi" required></label><br><br>
+    <label>Email: <input type="email" id="email" required></label><br><br>
+    <button type="submit">Thêm khách hàng</button>
+</form>
+
+<h3>Danh sách khách hàng</h3>
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>Mã KH</th>
+        <th>Tên KH</th>
+        <th>SĐT</th>
+        <th>Địa chỉ</th>
+        <th>Email</th>
+    </tr>
+    </thead>
+    <tbody id="dsKH"></tbody>
+</table>
+
+<script>
+    let danhSachKhachHang = [];
+
+    function hienThiKhachHang() {
+        let bang = document.getElementById("dsKH");
+        bang.innerHTML = ""; // xóa nội dung cũ
+
+        for (let kh of danhSachKhachHang) {
+            bang.innerHTML += `
+                <tr>
+                  <td>${kh.ma}</td>
+                  <td>${kh.ten}</td>
+                  <td>${kh.sdt}</td>
+                  <td>${kh.diaChi}</td>
+                  <td>${kh.email}</td>
+                </tr>
+            `;
+        }
+    }
+
+    function themKhachHang() {
+        let ma = document.getElementById("maKH").value;
+        let ten = document.getElementById("tenKH").value;
+        let sdt = document.getElementById("sdt").value;
+        let diaChi = document.getElementById("diaChi").value;
+        let email = document.getElementById("email").value;
+
+        let khachHang = {
+            ma: ma,
+            ten: ten,
+            sdt: sdt,
+            diaChi: diaChi,
+            email: email
+        };
+
+        danhSachKhachHang.push(khachHang);
+        hienThiKhachHang();
+        document.getElementById("formKH").reset();
+    }
+</script>
+
+</body>
+</html>

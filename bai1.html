@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bội chung của 3 và 5</title>
+</head>
+<body>
+<script>
+    let arr = [5, 10, 15, 20, 30, 45, 7, 60, 9, 12, 75, 90];
+    let ketQua = "";
+    let tong = 0;
+
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] % 15 === 0) {
+            ketQua += arr[i] + " ";
+            tong += arr[i];
+        }
+    }
+    document.write("Mảng: " + arr + "<br>");
+    document.write("Các số chia hết cho 15: " + ketQua + "<br>");
+    document.write("Tổng: " + tong);
+
+</script>
+</body>
+</html>
